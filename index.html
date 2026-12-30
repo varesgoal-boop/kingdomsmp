@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingdom SMP</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            border: 4px solid #555;
+            padding: 20px;
+            background-color: #000;
+            width: 300px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+        }
+
+        .player-head {
+            width: 100px;
+            height: 100px;
+            background-color: #7c7c7c;
+            margin: 0 auto 20px auto;
+            image-rendering: pixelated;
+            /* Placeholder for a Steve head */
+            background-image: url('https://mc-heads.net/avatar/Steve'); 
+            background-size: cover;
+            border: 2px solid #fff;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #333;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background-color: #4CAF50;
+            width: 0%;
+            animation: load 3s infinite;
+        }
+
+        @keyframes load {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        .status {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .token-collected {
+            color: #4CAF50;
+            display: none;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="player-head"></div>
+        <h1>Kingdom SMP</h1>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+        <div class="status" id="statusText">Connecting to server...</div>
+        <div class="token-collected" id="tokenMsg">Token Collected!</div>
+    </div>
+
+    <script>
+        // This script simulates collecting the token and updating the UI
+        document.addEventListener("DOMContentLoaded", function() {
+            const statusText = document.getElementById('statusText');
+            const tokenMsg = document.getElementById('tokenMsg');
+            
+            // Simulate processing time
+            setTimeout(() => {
+                statusText.innerText = "Authenticating...";
+                
+                // In a real scenario, you would grab the token here from localStorage or URL params
+                // For now, we just simulate success
+                
+                setTimeout(() => {
+                    statusText.innerText = "Connected.";
+                    tokenMsg.style.display = "block";
+                    
+                    // Optional: Store a dummy token in local storage so your backend can see it
+                    localStorage.setItem('kingdomsmp_token', 'sample-token-' + Date.now());
+                }, 1500);
+                
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
